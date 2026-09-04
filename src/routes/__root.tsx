@@ -117,8 +117,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": `${SITE_URL}/#organization`,
               name: "Nile Reach",
               url: `${SITE_URL}/`,
-              logo: `${SITE_URL}/logo.png`,
-              image: `${SITE_URL}/logo.png`,
+              logo: `${SITE_URL}/images/nile-reach-logo.png`,
+              image: `${SITE_URL}/images/nile-reach-logo.png`,
               description:
                 "Nile Reach is a Kigali-based digital & AI marketing agency helping ambitious brands across Africa scale faster with SEO, paid media, automation, and design.",
               telephone: BUSINESS.phoneHref.replace("tel:", ""),
