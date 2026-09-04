@@ -93,8 +93,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Nile Reach — AI-Powered Digital Growth Agency, Kigali" },
       { name: "twitter:description", content: "Nile Reach is a Kigali-based digital & AI marketing agency helping ambitious brands across Africa scale faster with SEO, paid media, automation, and design." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CIXySmq6NVPtxaCSZTCkXQ2dMEX2/social-images/social-1784828181479-8fe6e9db-8391-4287-8b7e-8f594235a979.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CIXySmq6NVPtxaCSZTCkXQ2dMEX2/social-images/social-1784828181479-8fe6e9db-8391-4287-8b7e-8f594235a979.webp" },
+      { property: "og:image", content: `${SITE_URL}/social/social-share.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/social/social-share.jpg` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
