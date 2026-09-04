@@ -57,12 +57,12 @@ const PROBLEM_TAGS = ["Visibility", "Pipeline", "Operations", "Decisions"];
 
 /** Branded sector photography, cycled across the industry cards. */
 const SECTOR_IMAGES = [
-  sectorConstruction.url,
-  sectorRealEstate.url,
-  sectorHealthcare.url,
-  sectorRetail.url,
-  heroAiFlow.url,
-  heroSilk.url,
+  sectorConstruction,
+  sectorRealEstate,
+  sectorHealthcare,
+  sectorRetail,
+  heroAiFlow,
+  heroSilk,
 ];
 
 
