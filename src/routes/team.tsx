@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
-import cedricPhoto from "@/assets/team-cedric-karambizi.jpg";
+const cedricPhoto = "/images/team-cedric-karambizi.jpg";
 import { canonical, SITE_URL } from "../lib/seo";
 
 export const Route = createFileRoute("/team")({

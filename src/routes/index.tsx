@@ -4,16 +4,16 @@ import { LogoStrip } from "@/components/site/LogoMarquee";
 import { Cta } from "@/components/site/Cta";
 import { Reveal } from "@/components/site/Reveal";
 import { RiverDelta } from "@/components/site/RiverDelta";
-import teamPhoto from "@/assets/team-developers.jpg";
-import heroSilk from "@/assets/hero-silk.jpg.asset.json";
-import heroSilkRed from "@/assets/hero-silk-red.jpg.asset.json";
-import heroAiFlow from "@/assets/hero-ai-flow.jpg.asset.json";
-import heroArchitecture from "@/assets/hero-architecture.jpg.asset.json";
-import heroDelta from "@/assets/hero-delta.jpg.asset.json";
-import sectorConstruction from "@/assets/sector-construction.jpg.asset.json";
-import sectorHealthcare from "@/assets/sector-healthcare.jpg.asset.json";
-import sectorRetail from "@/assets/sector-retail.jpg.asset.json";
-import sectorRealEstate from "@/assets/sector-realestate.jpg.asset.json";
+const teamPhoto = "/images/team-developers.jpg";
+const heroSilk = "/images/hero-silk.jpg";
+const heroSilkRed = "/images/hero-silk-red.jpg";
+const heroAiFlow = "/images/hero-ai-flow.jpg";
+const heroArchitecture = "/images/hero-architecture.jpg";
+const heroDelta = "/images/hero-delta.jpg";
+const sectorConstruction = "/images/sector-construction.jpg";
+const sectorHealthcare = "/images/sector-healthcare.jpg";
+const sectorRetail = "/images/sector-retail.jpg";
+const sectorRealEstate = "/images/sector-realestate.jpg";
 
 import { canonical } from "@/lib/seo";
 import { getAllCaseStudies } from "@/lib/caseStudies";
@@ -57,12 +57,12 @@ const PROBLEM_TAGS = ["Visibility", "Pipeline", "Operations", "Decisions"];
 
 /** Branded sector photography, cycled across the industry cards. */
 const SECTOR_IMAGES = [
-  sectorConstruction.url,
-  sectorRealEstate.url,
-  sectorHealthcare.url,
-  sectorRetail.url,
-  heroAiFlow.url,
-  heroSilk.url,
+  sectorConstruction,
+  sectorRealEstate,
+  sectorHealthcare,
+  sectorRetail,
+  heroAiFlow,
+  heroSilk,
 ];
 
 
@@ -109,28 +109,28 @@ const HERO_SLIDES = [
     eyebrow: "Digital Transformation",
     title: "Digital systems that carry your business further.",
     to: "/services",
-    image: heroSilkRed.url,
+    image: heroSilkRed,
   },
   {
     tab: "Win with AI",
     eyebrow: "AI & Automation",
     title: "Win with AI, before your competitors learn how.",
     to: "/services",
-    image: heroAiFlow.url,
+    image: heroAiFlow,
   },
   {
     tab: "Engineering & Construction",
     eyebrow: "Sector Focus 2026",
     title: "The tender you lose online, you never see.",
     to: "/industries",
-    image: heroArchitecture.url,
+    image: heroArchitecture,
   },
   {
     tab: "Retail & Hospitality",
     eyebrow: "Growth Marketing",
     title: "Findable, bookable, measurable — every single day.",
     to: "/industries",
-    image: heroDelta.url,
+    image: heroDelta,
   },
 ] as const;
 
@@ -412,7 +412,7 @@ function Home() {
       <section
         id="process"
         className="on-dark relative overflow-hidden hero-photo text-white py-32 md:py-48"
-        style={{ backgroundImage: `url(${heroSilkRed.url})` }}
+        style={{ backgroundImage: `url(${heroSilkRed})` }}
       >
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
