@@ -109,28 +109,28 @@ const HERO_SLIDES = [
     eyebrow: "Digital Transformation",
     title: "Digital systems that carry your business further.",
     to: "/services",
-    image: heroSilkRed.url,
+    image: heroSilkRed,
   },
   {
     tab: "Win with AI",
     eyebrow: "AI & Automation",
     title: "Win with AI, before your competitors learn how.",
     to: "/services",
-    image: heroAiFlow.url,
+    image: heroAiFlow,
   },
   {
     tab: "Engineering & Construction",
     eyebrow: "Sector Focus 2026",
     title: "The tender you lose online, you never see.",
     to: "/industries",
-    image: heroArchitecture.url,
+    image: heroArchitecture,
   },
   {
     tab: "Retail & Hospitality",
     eyebrow: "Growth Marketing",
     title: "Findable, bookable, measurable — every single day.",
     to: "/industries",
-    image: heroDelta.url,
+    image: heroDelta,
   },
 ] as const;
 
