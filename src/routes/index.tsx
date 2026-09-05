@@ -140,48 +140,53 @@ function Home() {
   const active = HERO_SLIDES[slide];
 
   return (
-    <>
+    <main className="nr-home">
       {/* ------------------------------------------------------------ HERO */}
-      <section
-        className="on-dark relative overflow-hidden hero-cinematic text-white pt-[160px] pb-0 md:pt-[200px] min-h-[100svh] flex flex-col justify-end transition-[background-image] duration-1000"
-        style={{ backgroundImage: `url(${active.image})` }}
-      >
-        <div className="relative z-10 max-w-[1400px] w-full mx-auto px-6 md:px-10 pb-16 md:pb-24">
-          <p
-            key={`e-${slide}`}
-            className="text-[11px] uppercase tracking-[0.34em] font-medium text-white/80 mb-8"
-          >
-            {active.eyebrow} · Kigali · Rwanda
-          </p>
-          <h1
-            key={`t-${slide}`}
-            className="font-serif font-normal text-white text-[42px] sm:text-6xl md:text-7xl lg:text-[86px] leading-[1.04] tracking-[-0.015em] max-w-4xl text-balance"
-          >
-            {active.title}
-          </h1>
-          <p className="mt-8 max-w-xl text-[16px] md:text-[17px] leading-relaxed text-white/80">
-            Digital transformation, AI automation and growth infrastructure for companies
-            across Rwanda and East Africa.
-          </p>
-          <div className="mt-12 flex flex-wrap items-center gap-4">
-            <Link
-              to={active.to}
-              className="inline-flex items-center justify-center px-9 h-[54px] bg-white/95 text-ink text-[12px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-nile hover:text-white"
-            >
-              Explore Services
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center px-9 h-[54px] border border-white/70 text-white text-[12px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-white hover:text-ink"
-            >
-              Enquire Now
-            </Link>
+      <section className="relative overflow-hidden bg-paper pt-[132px] md:pt-[154px]">
+        <div className="mx-auto grid min-h-[680px] w-full max-w-[1200px] items-center gap-14 px-6 pb-16 md:grid-cols-12 md:px-10 md:pb-20">
+          <div className="relative z-10 md:col-span-7 lg:col-span-6">
+            <p key={`e-${slide}`} className="home-kicker mb-7">
+              {active.eyebrow} · Remera, Kigali
+            </p>
+            <h1 key={`t-${slide}`} className="home-display max-w-[720px] text-balance">
+              {active.title}
+            </h1>
+            <span aria-hidden className="home-accent-rule mt-8 block" />
+            <p className="mt-8 max-w-lg text-[16px] leading-7 text-stone">
+              Digital transformation, AI automation and growth infrastructure for companies
+              across Rwanda and East Africa.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-7">
+              <Link to={active.to} className="home-primary-action">
+                Explore services <span aria-hidden>→</span>
+              </Link>
+              <Link to="/contact" className="home-text-action">
+                Enquire now <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative md:col-span-5 lg:col-span-6 md:pl-8">
+            <div className="home-portrait-frame ml-auto max-w-[470px]">
+              <img
+                key={`image-${slide}`}
+                src={active.image}
+                alt="Abstract flowing Nile Reach silk in red and warm neutral tones"
+                width={1200}
+                height={1500}
+                className="h-full w-full object-cover transition-opacity duration-700"
+              />
+            </div>
+            <div className="home-detail-frame hidden lg:block">
+              <img src={active.image} alt="" width={480} height={640} className="h-full w-full object-cover" />
+            </div>
+            <p className="home-vertical-note hidden xl:block">SYSTEMS · INTELLIGENCE · GROWTH · KIGALI</p>
           </div>
         </div>
 
-        {/* Bottom tab strip — swaps the hero in place */}
-        <div className="relative z-10 border-t border-white/15 bg-black/25 backdrop-blur-[3px]">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid sm:grid-cols-2 lg:grid-cols-4">
+        {/* Quiet editorial index — swaps the hero in place */}
+        <div className="border-t border-line bg-paper">
+          <div className="mx-auto grid max-w-[1200px] px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
             {HERO_SLIDES.map((s, i) => (
               <button
                 key={s.tab}
@@ -190,13 +195,13 @@ function Home() {
                 onFocus={() => setSlide(i)}
                 onClick={() => setSlide(i)}
                 aria-current={i === slide}
-                className={`relative text-left py-6 pr-6 text-[11px] uppercase tracking-[0.2em] font-medium transition-colors ${
-                  i === slide ? "text-white" : "text-white/55 hover:text-white"
+                className={`relative min-h-[78px] border-line py-5 pr-6 text-left text-[11px] font-medium uppercase tracking-[0.12em] transition-colors lg:border-r ${
+                  i === slide ? "text-ink" : "text-stone hover:text-ink"
                 }`}
               >
                 <span
                   aria-hidden
-                  className={`absolute -top-px left-0 h-[2px] w-16 bg-white transition-opacity duration-300 ${
+                  className={`absolute -top-px left-0 h-[2px] w-16 bg-nile transition-opacity duration-300 ${
                     i === slide ? "opacity-100" : "opacity-0"
                   }`}
                 />
@@ -209,14 +214,14 @@ function Home() {
 
 
       {/* --------------------------------------------- TEAM / CAPABILITY BAND */}
-      <section className="bg-white">
-        <div className="max-w-[1400px] mx-auto px-6 py-16 md:py-24 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center">
+      <section className="bg-paper">
+        <div className="max-w-[1200px] mx-auto px-6 py-20 md:py-28 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center">
           <div>
             <p className="mono-label text-nile mb-5">Built by engineers</p>
-            <h2 className="text-3xl md:text-5xl font-bold text-ink leading-[1.06] tracking-[-0.025em] text-balance">
+            <h2 className="text-3xl md:text-5xl font-normal text-ink leading-[1.06] tracking-[-0.025em] text-balance">
               A team of developers, strategists and analysts — in Kigali.
             </h2>
-            <p className="mt-6 font-serif text-lg text-stone leading-relaxed max-w-xl">
+            <p className="mt-6 text-lg text-stone leading-relaxed max-w-xl">
               Every website, automation and dashboard we ship is built in-house by the same team that
               runs the audit — so the strategy and the code never drift apart.
             </p>
@@ -230,7 +235,7 @@ function Home() {
             width={1600}
             height={1104}
             loading="lazy"
-            className="w-full h-[420px] md:h-[560px] object-cover"
+            className="w-full h-[420px] md:h-[560px] rounded-[8px] object-cover"
           />
         </div>
       </section>
@@ -647,6 +652,6 @@ function Home() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }
