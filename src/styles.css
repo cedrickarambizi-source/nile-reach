@@ -429,3 +429,154 @@ html.dark {
     pointer-events: none;
   }
 }
+
+/* Homepage: warm editorial consultancy system, scoped to avoid changing inner pages. */
+.nr-home {
+  --paper: #f2f0eb;
+  --paper-dim: #ffffff;
+  --ink: #292827;
+  --stone: #666666;
+  --line: #e3e3e2;
+  --nile: #a6192e;
+  --nile-deep-c: #421d24;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nr-home h1,
+.nr-home h2,
+.nr-home h3,
+.nr-home h4 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+.nr-home .mono-label,
+.nr-home .mono-tag {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.nr-home .home-kicker {
+  width: fit-content;
+  border-bottom: 1px solid color-mix(in oklab, var(--nile) 28%, transparent);
+  padding-bottom: 6px;
+  color: var(--nile);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nr-home .home-display {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 6.1vw, 4.875rem);
+  font-weight: 400;
+  letter-spacing: -0.036em;
+  line-height: 0.98;
+}
+
+.nr-home .home-accent-rule {
+  width: min(180px, 34%);
+  height: 3px;
+  background: var(--nile);
+}
+
+.nr-home .home-primary-action {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 50px;
+  background: var(--nile);
+  padding: 0 26px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--nile) 58%, transparent), 0 1px 1px rgba(41,40,39,.14);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.nr-home .home-primary-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -15px color-mix(in oklab, var(--nile) 72%, transparent), 0 1px 1px rgba(41,40,39,.14);
+}
+
+.nr-home .home-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color .25s ease, color .25s ease;
+}
+
+.nr-home .home-text-action:hover {
+  border-color: var(--nile);
+  color: var(--nile);
+}
+
+.nr-home .home-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 12px solid #ffffff;
+  border-radius: 240px 240px 8px 8px;
+  background: var(--paper-dim);
+}
+
+.nr-home .home-detail-frame {
+  position: absolute;
+  bottom: 46px;
+  left: 0;
+  width: 154px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 8px solid #ffffff;
+  border-radius: 8px;
+  background: var(--paper-dim);
+}
+
+.nr-home .home-vertical-note {
+  position: absolute;
+  right: -42px;
+  top: 50%;
+  color: #a2a3a2;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  transform: rotate(90deg) translateX(50%);
+  transform-origin: right center;
+  white-space: nowrap;
+}
+
+.nr-home article,
+.nr-home figure,
+.nr-home a[class*="border-line"] {
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.nr-home .card-photo {
+  border-radius: 8px;
+}
+
+.nr-home .pull-quote {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 767px) {
+  .nr-home .home-portrait-frame {
+    max-height: 560px;
+    border-width: 8px;
+  }
+}
