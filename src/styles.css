@@ -478,22 +478,19 @@ html:has(.nr-home) { scroll-snap-type: y proximity; scroll-padding-top: 120px; }
 .nr-home .on-dark :is(h2,h3) { color: var(--clinical-surface); }
 .nr-home .pull-quote { font-family: var(--font-sans); font-style: normal; }
 .nr-home .card-photo { background: var(--ink); }
-.nr-home .card-photo img { filter: grayscale(1); }
-.nr-home .card-photo::after { background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--ink) 78%, transparent)); }
+.nr-home .card-photo::after { display: none; }
+.nr-home .card-photo h3 { color: var(--clinical-surface); }
 .nr-home .home-kicker { color: var(--nile); font-size: 12px; font-weight: 400; }
 .home-keynote { position: relative; min-height: min(940px, calc(100svh - 64px)); padding: 150px 24px 80px; overflow: hidden; background: var(--paper-dim); isolation: isolate; }
-.home-keynote-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); z-index: -2; }
-.home-keynote::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--paper-dim) 0%, color-mix(in oklab,var(--paper-dim) 95%,transparent) 28%, color-mix(in oklab,var(--paper-dim) 65%,transparent) 48%,transparent 75%); }
 .home-keynote-copy { max-width: 850px; margin: 0 auto; text-align: center; }
 .home-keynote h1 { font-size: 76px; line-height: 1.1; margin-top: 24px; }
 .home-keynote h1 span { display: block; font-size: 48px; max-width: 820px; margin: 18px auto 0; line-height: 1.16; }
 .home-keynote-copy > p:not(.home-kicker) { max-width: 540px; margin: 24px auto 0; text-align: left; color: var(--stone); font-size: 16px; line-height: 1.6; }
-.home-keynote::after { background: linear-gradient(180deg, var(--paper-dim) 0%, color-mix(in oklab,var(--paper-dim) 97%,transparent) 40%, color-mix(in oklab,var(--paper-dim) 90%,transparent) 58%, transparent 80%); }
 .nr-home #capability > div > div { min-width: 0; }
 .home-keynote-actions { display: flex; justify-content: center; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
 .nr-home .home-outline-action { min-height: 48px; padding: 0 24px; border: 1px solid var(--nile); border-radius: 26px; color: var(--nile); background: transparent; box-shadow: none; font-size: 13px; font-weight: 400; gap: 24px; }
 .nr-home .home-outline-action:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
-.home-keynote-bottom { position: absolute; inset: auto 40px 24px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--clinical-surface); gap: 20px; }
+.home-keynote-bottom { position: absolute; inset: auto 40px 24px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--stone); gap: 20px; }
 .home-keynote-bottom a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; font-size: 20px; }
 .home-slide-index { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); max-width: 1200px; margin: auto; padding: 24px; gap: 16px; }
 .nr-home .home-slide-button { min-height: 60px; white-space: normal; justify-content: space-between; text-align: left; padding: 12px 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: 12px; font-weight: 400; color: var(--stone); }
@@ -548,7 +545,6 @@ html:has(.nr-home) .scroll-progress-fill { background: var(--clinical-blue); }
   .home-keynote h1 { font-size: 52px; }
   .home-keynote h1 span { font-size: 32px; margin-top: 20px; }
   .home-keynote-copy > p:not(.home-kicker) { font-size: 15px; }
-  .home-keynote::after { background: linear-gradient(180deg, var(--paper-dim) 0%, color-mix(in oklab,var(--paper-dim) 97%,transparent) 52%, color-mix(in oklab,var(--paper-dim) 94%,transparent) 73%, transparent 91%); }
   .home-keynote-bottom { left: 24px; right: 24px; }
   .home-keynote-bottom > span { max-width: 110px; }
   .home-slide-index { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px; }

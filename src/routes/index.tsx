@@ -6,17 +6,6 @@ import { LogoStrip } from "@/components/site/LogoMarquee";
 import { Cta } from "@/components/site/Cta";
 import { Reveal } from "@/components/site/Reveal";
 import { RiverDelta } from "@/components/site/RiverDelta";
-const teamPhoto = "/images/team-developers.jpg";
-const heroSilk = "/images/hero-silk.jpg";
-const heroSilkRed = "/images/hero-silk-red.jpg";
-const heroAiFlow = "/images/hero-ai-flow.jpg";
-const heroArchitecture = "/images/hero-architecture.jpg";
-const heroDelta = "/images/hero-delta.jpg";
-const sectorConstruction = "/images/sector-construction.jpg";
-const sectorHealthcare = "/images/sector-healthcare.jpg";
-const sectorRetail = "/images/sector-retail.jpg";
-const sectorRealEstate = "/images/sector-realestate.jpg";
-
 import { canonical } from "@/lib/seo";
 import { getAllCaseStudies } from "@/lib/caseStudies";
 import { SiteFavicon } from "@/components/site/RemoteImage";
@@ -55,17 +44,6 @@ export const Route = createFileRoute("/")({
 
 /** Mono category tags for the challenges — these are categories, not a sequence. */
 const PROBLEM_TAGS = ["Visibility", "Pipeline", "Operations", "Decisions"];
-
-/** Branded sector photography, cycled across the industry cards. */
-const SECTOR_IMAGES = [
-  sectorConstruction,
-  sectorRealEstate,
-  sectorHealthcare,
-  sectorRetail,
-  heroAiFlow,
-  heroSilk,
-];
-
 
 const SECTOR_CHIPS = [
   "Construction & Engineering",
@@ -110,28 +88,24 @@ const HERO_SLIDES = [
     eyebrow: "Digital Transformation",
     title: "Digital systems that carry your business further.",
     to: "/services",
-    image: heroSilkRed,
   },
   {
     tab: "Win with AI",
     eyebrow: "AI & Automation",
     title: "Win with AI, before your competitors learn how.",
     to: "/services",
-    image: heroAiFlow,
   },
   {
     tab: "Engineering & Construction",
     eyebrow: "Sector Focus 2026",
     title: "The tender you lose online, you never see.",
     to: "/industries",
-    image: heroArchitecture,
   },
   {
     tab: "Retail & Hospitality",
     eyebrow: "Growth Marketing",
     title: "Findable, bookable, measurable — every single day.",
     to: "/industries",
-    image: heroDelta,
   },
 ] as const;
 
@@ -145,7 +119,6 @@ function Home() {
     <main className="nr-home">
       {/* ------------------------------------------------------------ HERO */}
       <section className="home-keynote" id="overview">
-        <img key={active.image} src={active.image} alt="Sculptural flowing silk, expressing the movement of connected digital systems" width={1376} height={768} className="home-keynote-image" fetchPriority="high" />
         <div className="home-keynote-copy">
           <p className="home-kicker">Remera, Kigali · Digital &amp; AI transformation</p>
           <h1>Nile Reach<span>{active.title}</span></h1>
@@ -177,18 +150,10 @@ function Home() {
               Every website, automation and dashboard we ship is built in-house by the same team that
               runs the audit — so the strategy and the code never drift apart.
             </p>
-            <div className="mt-8 overflow-x-auto">
-              <RiverDelta className="min-w-[560px] w-full max-w-2xl h-[200px] text-nile" />
-            </div>
           </div>
-          <img
-            src={teamPhoto}
-            alt="Nile Reach developers reviewing code together in the Kigali studio"
-            width={1600}
-            height={1104}
-            loading="lazy"
-            className="w-full h-[420px] md:h-[560px] rounded-[8px] object-cover"
-          />
+          <div className="overflow-x-auto">
+            <RiverDelta className="min-w-[560px] w-full max-w-2xl h-[200px] text-nile" />
+          </div>
         </div>
       </section>
 
@@ -330,21 +295,12 @@ function Home() {
             </h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line">
-            {industries.map((ind, i) => (
+            {industries.map((ind) => (
               <Link
                 key={ind.name}
                 to="/industries"
                 className="group card-photo min-h-[300px] flex flex-col justify-end p-8 md:p-10 text-primary-foreground"
               >
-                <img
-                  src={SECTOR_IMAGES[i % SECTOR_IMAGES.length]}
-                  alt=""
-                  loading="lazy"
-                  width={1280}
-                  height={960}
-                  className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
-                />
                 <div className="relative z-10">
                   <h3 className="text-[26px] md:text-[30px] font-semibold leading-[1.12] text-primary-foreground">
                     {ind.name}
@@ -389,14 +345,6 @@ function Home() {
                     style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
                   >
                     <div className="card-photo h-44">
-                      <img
-                        src={SECTOR_IMAGES[i % SECTOR_IMAGES.length]}
-                        alt=""
-                        loading="lazy"
-                        width={1280}
-                        height={960}
-                        className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]"
-                      />
                       <div className="relative z-10 flex h-full items-end p-6">
                         <div className="flex items-center gap-2.5">
                           <SiteFavicon domain={cs.domain} name={cs.name} />
@@ -517,14 +465,6 @@ function Home() {
                   style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
                 >
                   <div className="card-photo h-36">
-                    <img
-                      src={SECTOR_IMAGES[(i + 4) % SECTOR_IMAGES.length]}
-                      alt=""
-                      loading="lazy"
-                      width={1280}
-                      height={960}
-                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]"
-                    />
                     <p className="relative z-10 mono-label text-primary-foreground p-6">{a.category}</p>
                   </div>
                   <div className="flex flex-1 flex-col p-9">

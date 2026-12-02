@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /**
- * Institutional page masthead: branded silk photograph under the shared
- * red overlay treatment, small uppercase eyebrow, heavy Poppins headline,
+ * Institutional page masthead: solid brand surface, small uppercase eyebrow,
+ * heavy Poppins headline,
  * serif standfirst on the right.
  */
 export function PageHeader({
@@ -20,8 +20,7 @@ export function PageHeader({
 }) {
   return (
     <section
-      className="on-dark relative overflow-hidden hero-photo text-white pt-[132px] pb-16 md:pt-[168px] md:pb-20 print:bg-white print:text-black print:pt-8 print:pb-6"
-      style={{ backgroundImage: `url(/images/hero-silk.jpg)` }}
+      className="on-dark relative overflow-hidden bg-nile-deep-c text-primary-foreground pt-[132px] pb-16 md:pt-[168px] md:pb-20 print:bg-white print:text-black print:pt-8 print:pb-6"
     >
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6">
