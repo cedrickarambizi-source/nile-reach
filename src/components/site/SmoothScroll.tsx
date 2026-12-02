@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 
 /** Lenis momentum scrolling + a thin top scroll-progress bar. */
 export function SmoothScroll() {
   const [progress, setProgress] = useState(0);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,7 +20,7 @@ export function SmoothScroll() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    if (!reduce) {
+    if (!reduce && pathname !== "/") {
       import("lenis").then(({ default: Lenis }) => {
         if (cancelled) return;
         document.documentElement.style.scrollBehavior = "auto";
@@ -45,15 +47,14 @@ export function SmoothScroll() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <div className="fixed inset-x-0 top-0 z-[70] h-[2px] bg-transparent" aria-hidden>
       <div
-        className="h-full origin-left"
+        className="scroll-progress-fill h-full origin-left"
         style={{
           transform: `scaleX(${progress})`,
-          background: "linear-gradient(90deg, var(--nile-river), var(--glow))",
           transition: "transform .12s linear",
         }}
       />

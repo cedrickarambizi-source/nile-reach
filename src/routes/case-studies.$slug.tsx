@@ -21,6 +21,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
         { property: "og:title", content: `${loaderData.name} Case Study — Nile Reach` },
         { property: "og:description", content: loaderData.description },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [canonical(`/case-studies/${loaderData.slug}`)],
       scripts: [

@@ -9,6 +9,8 @@ export const Route = createFileRoute("/careers")({
       { name: "description", content: "Open roles at Nile Reach in Kigali. Join a next-generation digital and AI marketing agency." },
       { property: "og:title", content: "Careers at Nile Reach" },
       { property: "og:description", content: "Help brands move further. Open roles in Kigali." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonical("/careers")],
   }),

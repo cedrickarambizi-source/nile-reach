@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ProcessStory } from "@/components/site/ProcessStory";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogoStrip } from "@/components/site/LogoMarquee";
 import { Cta } from "@/components/site/Cta";
@@ -23,7 +25,6 @@ import {
   problems,
   serviceCategories,
   industries,
-  process,
   whyNileReach,
   testimonials,
   insights,
@@ -137,84 +138,35 @@ const HERO_SLIDES = [
 function Home() {
   const caseStudies = getAllCaseStudies().slice(0, 2);
   const [slide, setSlide] = useState(0);
-  const active = HERO_SLIDES[slide];
+  const active = HERO_SLIDES[slide] ?? HERO_SLIDES[0];
+  const [insightCount, setInsightCount] = useState(3);
 
   return (
     <main className="nr-home">
       {/* ------------------------------------------------------------ HERO */}
-      <section className="relative overflow-hidden bg-paper pt-[132px] md:pt-[154px]">
-        <div className="mx-auto grid min-h-[680px] w-full max-w-[1200px] items-center gap-14 px-6 pb-16 md:grid-cols-12 md:px-10 md:pb-20">
-          <div className="relative z-10 md:col-span-7 lg:col-span-6">
-            <p key={`e-${slide}`} className="home-kicker mb-7">
-              {active.eyebrow} · Remera, Kigali
-            </p>
-            <h1 key={`t-${slide}`} className="home-display max-w-[720px] text-balance">
-              {active.title}
-            </h1>
-            <span aria-hidden className="home-accent-rule mt-8 block" />
-            <p className="mt-8 max-w-lg text-[16px] leading-7 text-stone">
-              Digital transformation, AI automation and growth infrastructure for companies
-              across Rwanda and East Africa.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-7">
-              <Link to={active.to} className="home-primary-action">
-                Explore services <span aria-hidden>→</span>
-              </Link>
-              <Link to="/contact" className="home-text-action">
-                Enquire now <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative md:col-span-5 lg:col-span-6 md:pl-8">
-            <div className="home-portrait-frame ml-auto max-w-[470px]">
-              <img
-                key={`image-${slide}`}
-                src={active.image}
-                alt="Abstract flowing Nile Reach silk in red and warm neutral tones"
-                width={1200}
-                height={1500}
-                className="h-full w-full object-cover transition-opacity duration-700"
-              />
-            </div>
-            <div className="home-detail-frame hidden lg:block">
-              <img src={active.image} alt="" width={480} height={640} className="h-full w-full object-cover" />
-            </div>
-            <p className="home-vertical-note hidden xl:block">SYSTEMS · INTELLIGENCE · GROWTH · KIGALI</p>
+      <section className="home-keynote" id="overview">
+        <img key={active.image} src={active.image} alt="Sculptural flowing silk, expressing the movement of connected digital systems" width={1376} height={768} className="home-keynote-image" fetchPriority="high" />
+        <div className="home-keynote-copy">
+          <p className="home-kicker">Remera, Kigali · Digital &amp; AI transformation</p>
+          <h1>Nile Reach<span>{active.title}</span></h1>
+          <p>Digital transformation, AI automation and growth infrastructure for companies across Rwanda and East Africa.</p>
+          <div className="home-keynote-actions">
+            <Button asChild variant="outline" className="home-outline-action"><Link to={active.to}>Explore services <span aria-hidden>↗</span></Link></Button>
+            <Button asChild variant="ghost" className="home-outline-action"><Link to="/contact">Enquire now <span aria-hidden>↗</span></Link></Button>
           </div>
         </div>
-
-        {/* Quiet editorial index — swaps the hero in place */}
-        <div className="border-t border-line bg-paper">
-          <div className="mx-auto grid max-w-[1200px] px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
-            {HERO_SLIDES.map((s, i) => (
-              <button
-                key={s.tab}
-                type="button"
-                onMouseEnter={() => setSlide(i)}
-                onFocus={() => setSlide(i)}
-                onClick={() => setSlide(i)}
-                aria-current={i === slide}
-                className={`relative min-h-[78px] border-line py-5 pr-6 text-left text-[11px] font-medium uppercase tracking-[0.12em] transition-colors lg:border-r ${
-                  i === slide ? "text-ink" : "text-stone hover:text-ink"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`absolute -top-px left-0 h-[2px] w-16 bg-nile transition-opacity duration-300 ${
-                    i === slide ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-                {s.tab}
-              </button>
-            ))}
-          </div>
+        <div className="home-keynote-bottom">
+          <span>Independent thinking. Connected systems.</span>
+          <a href="#capability" aria-label="Explore our capabilities">↓</a>
+          <span>Founded in Kigali, 2023</span>
         </div>
       </section>
-
+      <nav className="home-slide-index" aria-label="Explore our focus">
+        {HERO_SLIDES.map((item, i) => <Button key={item.tab} variant="ghost" onClick={() => setSlide(i)} aria-pressed={i === slide} className="home-slide-button"><span>{String(i + 1).padStart(2, "0")}</span>{item.tab}<span aria-hidden>↗</span></Button>)}
+      </nav>
 
       {/* --------------------------------------------- TEAM / CAPABILITY BAND */}
-      <section className="bg-paper">
+      <section id="capability" className="bg-paper">
         <div className="max-w-[1200px] mx-auto px-6 py-20 md:py-28 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center">
           <div>
             <p className="mono-label text-nile mb-5">Built by engineers</p>
@@ -286,7 +238,7 @@ function Home() {
                   <h3 className="text-2xl md:text-[30px] font-semibold text-ink leading-[1.12]">
                     {p.problem}
                   </h3>
-                  <p className="mt-5 text-[15.5px] text-[#3F4B47] leading-relaxed">{p.pain}</p>
+                  <p className="mt-5 text-[15.5px] text-stone leading-relaxed">{p.pain}</p>
                   <div className="mt-9 pt-7 border-t border-line">
                     <p className="mono-label text-stone mb-4">How we solve it</p>
                     <ul className="flex flex-wrap gap-2">
@@ -334,7 +286,7 @@ function Home() {
                     {s.title}
                   </h3>
                   <div>
-                    <p className="text-[15.5px] text-[#3F4B47] leading-relaxed max-w-xl">{s.body}</p>
+                    <p className="text-[15.5px] text-stone leading-relaxed max-w-xl">{s.body}</p>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {s.items.map((it) => (
                         <li key={it} className="text-[13px] text-stone">
@@ -356,13 +308,13 @@ function Home() {
       {/* ------------------------------------------- FEATURED PULL QUOTE */}
       {/* TODO: replace the placeholder attribution below with the real named
           contact and title at MEP Erictric Technology Ltd before launch. */}
-      <section className="on-dark relative overflow-hidden bg-[#7A1122] py-32 md:py-44 text-white">
+      <section className="on-dark relative overflow-hidden bg-nile-deep-c py-32 md:py-44 text-primary-foreground">
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          <p className="mono-label text-[#FFFFFF] mb-10">Client perspective</p>
-          <blockquote className="pull-quote text-white text-[30px] md:text-[52px] leading-[1.18] text-balance">
+          <p className="mono-label text-primary-foreground mb-10">Client perspective</p>
+          <blockquote className="pull-quote text-primary-foreground text-[30px] md:text-[52px] leading-[1.18] text-balance">
             “{testimonials[0].quote}”
           </blockquote>
-          <figcaption className="mt-10 mono-label text-white/60">
+          <figcaption className="mt-10 mono-label text-primary-foreground/60">
             {testimonials[0].author} · {testimonials[0].role}
           </figcaption>
         </div>
@@ -382,7 +334,7 @@ function Home() {
               <Link
                 key={ind.name}
                 to="/industries"
-                className="group card-photo min-h-[300px] flex flex-col justify-end p-8 md:p-10 text-white"
+                className="group card-photo min-h-[300px] flex flex-col justify-end p-8 md:p-10 text-primary-foreground"
               >
                 <img
                   src={SECTOR_IMAGES[i % SECTOR_IMAGES.length]}
@@ -394,11 +346,11 @@ function Home() {
                   style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
                 />
                 <div className="relative z-10">
-                  <h3 className="text-[26px] md:text-[30px] font-semibold leading-[1.12] text-white">
+                  <h3 className="text-[26px] md:text-[30px] font-semibold leading-[1.12] text-primary-foreground">
                     {ind.name}
                   </h3>
-                  <p className="mt-4 text-[15px] text-white/85 leading-relaxed line-clamp-3">{ind.body}</p>
-                  <span className="mt-7 inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.18em] text-white">
+                  <p className="mt-4 text-[15px] text-primary-foreground/85 leading-relaxed line-clamp-3">{ind.body}</p>
+                  <span className="mt-7 inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.18em] text-primary-foreground">
                     Explore
                     <span
                       aria-hidden
@@ -414,40 +366,7 @@ function Home() {
       </section>
 
       {/* --------------------------------------------------------- PROCESS */}
-      <section
-        id="process"
-        className="on-dark relative overflow-hidden hero-photo text-white py-32 md:py-48"
-        style={{ backgroundImage: `url(${heroSilkRed})` }}
-      >
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-20">
-            <p className="mono-label text-[#FFFFFF] mb-6">How we work</p>
-            <h2 className="text-white text-4xl md:text-6xl font-semibold text-balance">
-              Four phases, in this order, every time.
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 rounded-none overflow-hidden">
-            {process.map((step, i) => (
-              <div key={step.title} className="bg-[#7A1122]/70 backdrop-blur-sm p-9 md:p-10">
-                <p className="font-mono text-[13px] tracking-[0.2em] text-[#FFFFFF]">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-7 text-xl font-semibold text-white">{step.title}</h3>
-                <p className="mt-3.5 text-[15px] text-white/70 leading-relaxed">{step.body}</p>
-                <ul className="mt-6 space-y-2">
-                  {step.outputs.map((o) => (
-                    <li key={o} className="text-[13px] text-white/55 flex gap-2.5">
-                      <span className="text-[#FFFFFF]">—</span>
-                      {o}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProcessStory />
 
       {/* ---------------------------------------------------- SELECTED WORK */}
       <section className="bg-paper-dim py-32 md:py-48">
@@ -481,13 +400,13 @@ function Home() {
                       <div className="relative z-10 flex h-full items-end p-6">
                         <div className="flex items-center gap-2.5">
                           <SiteFavicon domain={cs.domain} name={cs.name} />
-                          <span className="mono-label text-white">{cs.industry}</span>
+                          <span className="mono-label text-primary-foreground">{cs.industry}</span>
                         </div>
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col p-9 md:p-10">
                       <h3 className="text-2xl font-semibold text-ink leading-[1.15]">{cs.name}</h3>
-                      <p className="mt-4 text-[15px] text-[#3F4B47] leading-relaxed line-clamp-4 flex-1">
+                      <p className="mt-4 text-[15px] text-stone leading-relaxed line-clamp-4 flex-1">
                         {cs.startingPoint}
                       </p>
                       <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink group-hover:text-nile transition-colors">
@@ -589,7 +508,7 @@ function Home() {
             </Link>
           </Reveal>
           <div className="grid md:grid-cols-3 gap-6">
-            {insights.slice(0, 3).map((a, i) => (
+            {insights.slice(0, insightCount).map((a, i) => (
               <Reveal key={a.slug} delay={i * 70}>
                 <Link
                   to="/insights/$slug"
@@ -606,7 +525,7 @@ function Home() {
                       height={960}
                       className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]"
                     />
-                    <p className="relative z-10 mono-label text-white p-6">{a.category}</p>
+                    <p className="relative z-10 mono-label text-primary-foreground p-6">{a.category}</p>
                   </div>
                   <div className="flex flex-1 flex-col p-9">
                     <h3 className="text-xl font-semibold text-ink leading-snug">{a.title}</h3>
@@ -618,6 +537,7 @@ function Home() {
               </Reveal>
             ))}
           </div>
+          {insightCount < insights.length && <div className="mt-10 flex justify-center"><Button variant="outline" className="home-outline-action" onClick={() => setInsightCount(insights.length)}>Load more insights <span aria-hidden>+</span></Button></div>}
         </div>
       </section>
 
@@ -646,7 +566,7 @@ function Home() {
                     </svg>
                   </span>
                 </summary>
-                <p className="pb-8 pr-12 text-[16px] text-[#3F4B47] leading-[1.7] max-w-3xl">{f.a}</p>
+                <p className="pb-8 pr-12 text-[16px] text-stone leading-[1.7] max-w-3xl">{f.a}</p>
               </details>
             ))}
           </div>

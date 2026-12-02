@@ -9,6 +9,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Founded November 2023 in Kigali, Nile Reach helps businesses expand across Africa and globally through digital and AI marketing." },
       { property: "og:title", content: "About Nile Reach" },
       { property: "og:description", content: "A next-generation Digital & AI Marketing Agency inspired by the flow and power of the Nile." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonical("/about")],
   }),

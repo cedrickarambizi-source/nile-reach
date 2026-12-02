@@ -10,6 +10,8 @@ export const Route = createFileRoute("/team")({
       { name: "description", content: "Meet the leadership of Nile Reach — Cedric Karambizi, Kagoro Mugisha Peter, Bryan Michelage and team." },
       { property: "og:title", content: "The Nile Reach Team" },
       { property: "og:description", content: "Leadership and specialists behind Nile Reach in Kigali, Rwanda." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonical("/team")],
     scripts: [

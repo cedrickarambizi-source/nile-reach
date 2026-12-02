@@ -10,6 +10,8 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "From digital marketing to complete business transformation, Nile Reach helps organizations improve visibility, automate operations, generate qualified leads, and grow revenue." },
       { property: "og:title", content: "Solutions Designed to Accelerate Your Business Growth — Nile Reach" },
       { property: "og:description", content: "A Digital Growth & AI Transformation Partner — not just a marketing agency." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonical("/pricing")],
   }),
