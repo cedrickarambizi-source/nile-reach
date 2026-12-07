@@ -9,6 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Scope the homepage visual system with `.nr-home` and `html:has(.nr-home)` so inner-page designs remain unchanged.
+- The homepage visual system is shared site-wide via `.nr-site` on the root <main> (selectors `:is(.nr-home,.nr-site)`); scroll snapping stays `.nr-home`-only. Why: user wants every page to match the homepage.
 - Use native document scrolling on the homepage with proximity snapping, smooth anchors, and reduced-motion overrides; Lenis remains on other pages to avoid competing scroll engines.
 - Keep the process story in a browser-safe component driven by IntersectionObserver, with every phase readable without animation.

@@ -172,7 +172,7 @@ function RootComponent() {
       <SmoothScroll />
       <div className="min-h-screen bg-white text-[#1A1A1A]">
         <SiteNav />
-        <main>
+        <main className="nr-site">
           <Outlet />
         </main>
         <SiteFooter />
