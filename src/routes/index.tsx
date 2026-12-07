@@ -19,6 +19,15 @@ import {
   insights,
 } from "@/lib/consulting";
 
+const SHOWCASE = [
+  { src: "/images/showcase/web-development.jpg", alt: "Laptop showing website code", title: "Website design & development", body: "Fast, responsive company websites built and launched by our own developers." },
+  { src: "/images/showcase/ui-design.jpg", alt: "Designer sketching app screens", title: "Branding & interface design", body: "Logos, company profiles and clean screens that make your business look established." },
+  { src: "/images/showcase/seo-analytics.jpg", alt: "Laptop with search traffic charts", title: "SEO & Google Business", body: "Getting you found on Google with search optimisation and a verified business profile." },
+  { src: "/images/showcase/analytics-dashboard.jpg", alt: "Analytics dashboard on a screen", title: "Data & analytics", body: "Dashboards that show where your customers come from and what is working." },
+  { src: "/images/showcase/code-screen.jpg", alt: "Source code on a monitor", title: "Software & automation", body: "Custom tools, chatbots and automations that save your team hours every week." },
+  { src: "/images/showcase/hardware-circuit.jpg", alt: "Close-up of a circuit board", title: "Business email & IT setup", body: "Professional email, domains and the technical setup your business runs on." },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -157,6 +166,42 @@ function Home() {
         </div>
       </section>
 
+
+      {/* ------------------------------------------------- WHAT WE DO SHOWCASE */}
+      <section className="bg-paper py-24 md:py-32 border-t border-line">
+        <div className="max-w-7xl mx-auto px-6">
+          <Reveal className="max-w-3xl mb-14">
+            <p className="mono-label text-nile mb-6">What we do</p>
+            <h2 className="text-4xl md:text-6xl font-semibold text-ink text-balance">
+              Websites, software, data and search — built in-house.
+            </h2>
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {SHOWCASE.map((s, i) => (
+              <Reveal key={s.title} delay={i * 60}>
+                <figure className="group h-full border border-line bg-paper-dim overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden bg-paper-dim">
+                    <img
+                      src={s.src}
+                      alt={s.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={1400}
+                      height={1050}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <figcaption className="p-7">
+                    <p className="mono-label text-nile mb-3">0{i + 1}</p>
+                    <h3 className="text-xl font-semibold text-ink">{s.title}</h3>
+                    <p className="mt-2 text-[15px] text-stone leading-relaxed">{s.body}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* --------------------------------------------------- SECTOR CHIPS */}
       <section className="bg-paper border-b border-line">

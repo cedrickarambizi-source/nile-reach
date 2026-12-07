@@ -12,6 +12,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "gewe",
+    name: "GEWE",
+    industry: "Business & Services",
+    website: "https://www.gewe.rw/",
+    domain: "gewe.rw",
+    services: ["Website Design & Development", "Search Engine Optimization (SEO)"],
+    description:
+      "A new modern, responsive website built to present the organisation clearly online and make it easy for visitors to get in touch.",
+    badge: "New Website",
+    tech: ["Responsive Design", "SEO"],
+  },
+  {
+    slug: "destiny-design-builders",
+    name: "Destiny Design Builders Ltd",
+    industry: "Construction & Design",
+    website: "https://www.destinydesignbuildersltd.com/",
+    domain: "destinydesignbuildersltd.com",
+    services: ["Website Design & Development", "Search Engine Optimization (SEO)"],
+    description:
+      "A professional website for a design and construction company, showcasing its projects, services and expertise to win new clients.",
+    badge: "Construction Company",
+    tech: ["Corporate Site", "Project Showcase", "SEO"],
+  },
+  {
     slug: "fadmoor",
     name: "Fadmoor",
     industry: "Fashion & Lifestyle",
