@@ -14,7 +14,7 @@ const CanvasLazy = lazy(async () => {
       <group ref={g}>
         <mesh>
           <icosahedronGeometry args={[1, 1]} />
-          <meshStandardMaterial color="#A6192E" roughness={0.25} metalness={0.6} emissive="#C8102E" emissiveIntensity={0.15} />
+          <meshStandardMaterial color="#006aed" roughness={0.25} metalness={0.6} emissive="#18dcdc" emissiveIntensity={0.15} />
         </mesh>
         {[1.6, 2.1, 2.6].map((r, i) => (
           <mesh key={i} rotation={[Math.PI / 2 + i * 0.3, i * 0.4, 0]}>
@@ -34,7 +34,7 @@ const CanvasLazy = lazy(async () => {
     return (
       <mesh ref={m}>
         <torusKnotGeometry args={[0.9, 0.28, 200, 32]} />
-        <meshStandardMaterial color="#C8102E" roughness={0.15} metalness={0.8} emissive="#A6192E" emissiveIntensity={0.4} />
+        <meshStandardMaterial color="#18dcdc" roughness={0.15} metalness={0.8} emissive="#006aed" emissiveIntensity={0.4} />
       </mesh>
     );
   }
@@ -71,7 +71,7 @@ const CanvasLazy = lazy(async () => {
     return (
       <mesh ref={m}>
         <octahedronGeometry args={[1.2, 0]} />
-        <meshStandardMaterial color="#7A1122" roughness={0.1} metalness={0.95} emissive="#C8102E" emissiveIntensity={0.35} flatShading />
+        <meshStandardMaterial color="#001733" roughness={0.1} metalness={0.95} emissive="#18dcdc" emissiveIntensity={0.35} flatShading />
       </mesh>
     );
   }
@@ -107,7 +107,7 @@ const CanvasLazy = lazy(async () => {
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
           </bufferGeometry>
-          <lineBasicMaterial color="#C8102E" transparent opacity={0.35} />
+          <lineBasicMaterial color="#18dcdc" transparent opacity={0.35} />
         </lineSegments>
       </group>
     );
@@ -128,7 +128,7 @@ const CanvasLazy = lazy(async () => {
     return (
       <mesh ref={m} rotation={[-Math.PI / 3, 0, 0]}>
         <planeGeometry args={[3.2, 3.2, 40, 40]} />
-        <meshStandardMaterial color="#A6192E" wireframe emissive="#FFFFFF" emissiveIntensity={0.6} />
+        <meshStandardMaterial color="#006aed" wireframe emissive="#FFFFFF" emissiveIntensity={0.6} />
       </mesh>
     );
   }
@@ -139,23 +139,21 @@ const CanvasLazy = lazy(async () => {
       <Canvas dpr={[1, 1.6]} camera={{ position: [0, 0, 4.2], fov: 45 }} frameloop={reduce ? "demand" : "always"} gl={{ antialias: true, alpha: true }}>
         <ambientLight intensity={0.6} />
         <pointLight position={[3, 3, 3]} intensity={1.2} color="#FFFFFF" />
-        <pointLight position={[-3, -2, 2]} intensity={0.6} color="#C8102E" />
+        <pointLight position={[-3, -2, 2]} intensity={0.6} color="#18dcdc" />
         {variant === "orbit" && <Orbit />}
         {variant === "ribbon" && <Ribbon />}
         {variant === "particles" && <Particles />}
         {variant === "prism" && <Prism />}
         {variant === "constellation" && <Constellation />}
         {variant === "wave" && <Wave />}
-        <hemisphereLight args={["#FFFFFF", "#7A1122", 0.5]} />
+        <hemisphereLight args={["#FFFFFF", "#001733", 0.5]} />
       </Canvas>
     );
   };
   return { default: Comp };
 });
 
-const fallbackGradient = (
-  <div className="w-full h-full bg-gradient-to-br from-[#7A1122]/10 via-[#A6192E]/10 to-[#C8102E]/10" />
-);
+const fallbackGradient = <div className="h-full w-full rounded-lg bg-hailstone" />;
 
 /**
  * Contains failures local to a single decorative 3D scene — e.g. a dropped

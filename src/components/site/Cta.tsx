@@ -29,12 +29,9 @@ const base =
   "disabled:opacity-50 disabled:pointer-events-none";
 
 const variantStyles: Record<CtaVariant, string> = {
-  // Red block on light surfaces — e.g. "Visit live website", "Live site"
-  "solid-dark": "bg-[#A6192E] text-white hover:bg-[#1A1A1A] focus-visible:ring-[#A6192E]",
-  // White block on red/dark sections — primary CTA
-  "solid-light": "bg-white text-[#A6192E] hover:bg-[#1A1A1A] hover:text-white focus-visible:ring-white",
-  // Outlined block on red/dark sections — secondary CTA
-  "outline-light": "border border-white/60 text-white hover:bg-white hover:text-[#A6192E] focus-visible:ring-white",
+  "solid-dark": "rounded-lg bg-signal text-primary-foreground hover:bg-horizon focus-visible:ring-signal",
+  "solid-light": "rounded-lg bg-paper text-horizon hover:bg-hailstone focus-visible:ring-paper",
+  "outline-light": "rounded-lg border border-primary-foreground/60 text-primary-foreground hover:bg-paper hover:text-horizon focus-visible:ring-paper",
 };
 
 const sizeStyles: Record<CtaSize, string> = {

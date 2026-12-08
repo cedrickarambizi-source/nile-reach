@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
 
-/**
- * Institutional page masthead: solid brand surface, small uppercase eyebrow,
- * heavy Poppins headline,
- * serif standfirst on the right.
- */
+/** Shared editorial masthead: generous white space, Horizon Navy type and one quiet eyebrow. */
 export function PageHeader({
   eyebrow,
   title,
@@ -15,27 +11,18 @@ export function PageHeader({
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
-  /** Retained for call-site compatibility; the masthead is now flat. */
+  /** Retained for call-site compatibility. */
   scene?: string;
 }) {
   return (
-    <section
-      className="on-dark relative overflow-hidden bg-nile-deep-c text-primary-foreground pt-[132px] pb-16 md:pt-[168px] md:pb-20 print:bg-white print:text-black print:pt-8 print:pb-6"
-    >
-
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6">
-        <p className="text-[11.5px] uppercase tracking-[0.16em] font-semibold text-white/70 mb-5 print:text-[#A6192E]">
-          {eyebrow}
-        </p>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
-          <h1 className="text-white text-[44px] md:text-[68px] lg:text-[76px] font-bold leading-[1.02] tracking-[-0.03em] text-balance print:text-black print:text-4xl">
+    <section className="relative overflow-hidden border-b border-mist bg-paper pb-16 pt-[136px] text-horizon md:pb-24 md:pt-[176px] print:pb-6 print:pt-8">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-6">
+        <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.12em] text-slate">{eyebrow}</p>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+          <h1 className="text-balance text-[44px] font-medium leading-[0.98] tracking-[-0.04em] text-horizon md:text-[64px] lg:text-[76px] print:text-4xl">
             {title}
           </h1>
-          {intro && (
-            <p className="font-serif text-lg md:text-xl text-white/85 leading-relaxed max-w-xl print:text-black/70 print:text-base">
-              {intro}
-            </p>
-          )}
+          {intro && <p className="max-w-xl text-lg leading-relaxed text-slate md:text-xl print:text-base">{intro}</p>}
         </div>
         {children}
       </div>

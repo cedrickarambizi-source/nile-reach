@@ -7,4 +7,8 @@
 # Remove generated pictures
 - [x] Remove AI-generated pictures from the homepage, shared page headers and team page.
 - [x] Remove unused generated picture files while preserving logos and client previews.
-- [ ] Verify pages, mobile layout and retained scrolling interactions.
+
+# Aurora visual system
+- [ ] Rebuild the homepage opening and editorial story around the uploaded Aurora references.
+- [ ] Apply Horizon Navy, Signal Blue, Inter, 8px corners and hairline surfaces across shared navigation, headers, cards and footer.
+- [ ] Verify desktop/mobile layouts, image loading, navigation and retained scrolling interactions.

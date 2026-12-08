@@ -5,7 +5,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogoStrip } from "@/components/site/LogoMarquee";
 import { Cta } from "@/components/site/Cta";
 import { Reveal } from "@/components/site/Reveal";
-import { RiverDelta } from "@/components/site/RiverDelta";
 import { canonical } from "@/lib/seo";
 import { getAllCaseStudies } from "@/lib/caseStudies";
 import { SiteFavicon } from "@/components/site/RemoteImage";
@@ -90,78 +89,77 @@ const faqs = [
   },
 ];
 
-/** Bain-style hero slides — the bottom tab strip swaps the headline in place. */
-const HERO_SLIDES = [
-  {
-    tab: "Digital Transformation",
-    eyebrow: "Digital Transformation",
-    title: "Digital systems that carry your business further.",
-    to: "/services",
-  },
-  {
-    tab: "Win with AI",
-    eyebrow: "AI & Automation",
-    title: "Win with AI, before your competitors learn how.",
-    to: "/services",
-  },
-  {
-    tab: "Engineering & Construction",
-    eyebrow: "Sector Focus 2026",
-    title: "The tender you lose online, you never see.",
-    to: "/industries",
-  },
-  {
-    tab: "Retail & Hospitality",
-    eyebrow: "Growth Marketing",
-    title: "Findable, bookable, measurable — every single day.",
-    to: "/industries",
-  },
+const HERO_STATS = [
+  { value: "Nov 2023", label: "Founded in Kigali" },
+  { value: "6 launches", label: "Client digital platforms" },
+  { value: "5 practices", label: "One connected team" },
+  { value: "RWF 300K", label: "Monthly partnerships from" },
 ] as const;
 
 function Home() {
   const caseStudies = getAllCaseStudies().slice(0, 2);
-  const [slide, setSlide] = useState(0);
-  const active = HERO_SLIDES[slide] ?? HERO_SLIDES[0];
   const [insightCount, setInsightCount] = useState(3);
 
   return (
     <main className="nr-home">
-      {/* ------------------------------------------------------------ HERO */}
-      <section className="home-keynote" id="overview">
-        <div className="home-keynote-copy">
-          <p className="home-kicker">Remera, Kigali · Digital &amp; AI transformation</p>
-          <h1>Nile Reach<span>{active.title}</span></h1>
-          <p>Digital transformation, AI automation and growth infrastructure for companies across Rwanda and East Africa.</p>
-          <div className="home-keynote-actions">
-            <Button asChild variant="outline" className="home-outline-action"><Link to={active.to}>Explore services <span aria-hidden>↗</span></Link></Button>
-            <Button asChild variant="ghost" className="home-outline-action"><Link to="/contact">Enquire now <span aria-hidden>↗</span></Link></Button>
+      {/* Full-viewport photographic opening, with a single featured outcome. */}
+      <section className="home-hero" id="overview">
+        <img
+          className="home-hero-media"
+          src="/images/showcase/web-development.jpg"
+          alt="Nile Reach development workspace with a website and code on screen"
+          width={1400}
+          height={932}
+          fetchPriority="high"
+        />
+        <div className="home-hero-shade" aria-hidden />
+        <div className="home-hero-content">
+          <div className="home-hero-copy">
+            <p className="home-hero-eyebrow">Digital &amp; AI transformation · Remera, Kigali</p>
+            <h1>Digital systems.<br />Measurable growth.</h1>
+            <p>Websites, automation, marketing and analytics built as one connected growth system for ambitious African companies.</p>
+            <div className="home-hero-actions">
+              <Cta to="/services" variant="solid-dark">Explore our services <span aria-hidden>→</span></Cta>
+              <Cta to="/contact" variant="outline-light">Start a conversation</Cta>
+            </div>
           </div>
-        </div>
-        <div className="home-keynote-bottom">
-          <span>Independent thinking. Connected systems.</span>
-          <a href="#capability" aria-label="Explore our capabilities">↓</a>
-          <span>Founded in Kigali, 2023</span>
-        </div>
-      </section>
-      <nav className="home-slide-index" aria-label="Explore our focus">
-        {HERO_SLIDES.map((item, i) => <Button key={item.tab} variant="ghost" onClick={() => setSlide(i)} aria-pressed={i === slide} className="home-slide-button"><span>{String(i + 1).padStart(2, "0")}</span>{item.tab}<span aria-hidden>↗</span></Button>)}
-      </nav>
 
-      {/* --------------------------------------------- TEAM / CAPABILITY BAND */}
-      <section id="capability" className="bg-paper">
-        <div className="max-w-[1200px] mx-auto px-6 py-20 md:py-28 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center">
-          <div>
-            <p className="mono-label text-nile mb-5">Built by engineers</p>
-            <h2 className="text-3xl md:text-5xl font-normal text-ink leading-[1.06] tracking-[-0.025em] text-balance">
-              A team of developers, strategists and analysts — in Kigali.
-            </h2>
-            <p className="mt-6 text-lg text-stone leading-relaxed max-w-xl">
-              Every website, automation and dashboard we ship is built in-house by the same team that
-              runs the audit — so the strategy and the code never drift apart.
-            </p>
+          <Link to="/case-studies" className="home-experience-card group">
+            <div className="home-experience-image">
+              <img src="/images/showcase/analytics-dashboard.jpg" alt="Live business analytics dashboard" width={1400} height={933} />
+            </div>
+            <div className="home-experience-body">
+              <p>Client outcomes</p>
+              <div>
+                <span>See the systems behind the growth.</span>
+                <span className="home-circle-arrow" aria-hidden>→</span>
+              </div>
+            </div>
+          </Link>
+        </div>
+        <dl className="home-hero-stats">
+          {HERO_STATS.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Editorial mission story: real project imagery beside progressive copy. */}
+      <section id="capability" className="home-manifesto">
+        <div className="home-manifesto-grid">
+          <div className="home-manifesto-media" aria-label="Nile Reach design and engineering work">
+            <Reveal><img src="/images/showcase/ui-design.jpg" alt="Designer developing a digital interface" width={1400} height={933} loading="lazy" /></Reveal>
+            <Reveal delay={100}><img src="/images/showcase/hardware-circuit.jpg" alt="Close-up of engineering hardware" width={1400} height={933} loading="lazy" /></Reveal>
           </div>
-          <div className="overflow-x-auto">
-            <RiverDelta className="min-w-[560px] w-full max-w-2xl h-[200px] text-nile" />
+          <div className="home-manifesto-copy">
+            <p className="mono-label mb-8 text-slate">Built in Kigali. Ready for everywhere.</p>
+            <Reveal><p className="home-manifesto-lead">Nile Reach helps businesses expand their reach through connected digital systems, practical AI and measurable growth.</p></Reveal>
+            <Reveal delay={80}><p>Founded in November 2023, our developers, strategists and analysts work as one team — so the strategy and the code never drift apart.</p></Reveal>
+            <Reveal delay={120}><p>From the first audit to the launched platform, every decision is tied to a business outcome: more visibility, better leads and fewer hours lost to manual work.</p></Reveal>
+            <Link to="/about" className="home-text-link">Meet Nile Reach <span aria-hidden>→</span></Link>
           </div>
         </div>
       </section>
@@ -344,18 +342,18 @@ function Home() {
               <Link
                 key={ind.name}
                 to="/industries"
-                className="group card-photo min-h-[300px] flex flex-col justify-end p-8 md:p-10 text-primary-foreground"
+                className="group flex min-h-[300px] flex-col justify-end rounded-lg border border-mist bg-hailstone p-8 text-horizon transition-colors hover:border-signal md:p-10"
               >
                 <div className="relative z-10">
-                  <h3 className="text-[26px] md:text-[30px] font-semibold leading-[1.12] text-primary-foreground">
+                  <h3 className="text-[26px] font-medium leading-[1.12] text-horizon md:text-[30px]">
                     {ind.name}
                   </h3>
-                  <p className="mt-4 text-[15px] text-primary-foreground/85 leading-relaxed line-clamp-3">{ind.body}</p>
-                  <span className="mt-7 inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.18em] text-primary-foreground">
+                  <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-slate">{ind.body}</p>
+                  <span className="mt-7 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
                     Explore
                     <span
                       aria-hidden
-                      className="block h-px w-8 bg-white transition-all duration-300 group-hover:w-14"
+                      className="block h-px w-8 bg-signal transition-all duration-300 group-hover:w-14"
                     />
                   </span>
                 </div>
