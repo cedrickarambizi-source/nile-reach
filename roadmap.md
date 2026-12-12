@@ -12,3 +12,7 @@
 - [ ] Rebuild the homepage opening and editorial story around the uploaded Aurora references.
 - [ ] Apply Horizon Navy, Signal Blue, Inter, 8px corners and hairline surfaces across shared navigation, headers, cards and footer.
 - [ ] Verify desktop/mobile layouts, image loading, navigation and retained scrolling interactions.
+
+# Homepage photography refresh
+- [x] Replace dated homepage photos with a cohesive real-photography collection for digital services.
+- [x] Verify refreshed photos on desktop and mobile.

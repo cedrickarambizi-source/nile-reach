@@ -8,6 +8,13 @@ import { Reveal } from "@/components/site/Reveal";
 import { canonical } from "@/lib/seo";
 import { getAllCaseStudies } from "@/lib/caseStudies";
 import { SiteFavicon } from "@/components/site/RemoteImage";
+import studioPhoto from "@/assets/home/strategy-session.jpg.asset.json";
+import designPhoto from "@/assets/home/design-tools.jpg.asset.json";
+import websitePhoto from "@/assets/home/website-workstation.jpg.asset.json";
+import collaborationPhoto from "@/assets/home/connected-work.jpg.asset.json";
+import workspacePhoto from "@/assets/home/digital-workspace.jpg.asset.json";
+import engineeringPhoto from "@/assets/home/software-engineering.jpg.asset.json";
+import planningPhoto from "@/assets/home/brand-planning.jpg.asset.json";
 
 import {
   problems,
@@ -19,12 +26,12 @@ import {
 } from "@/lib/consulting";
 
 const SHOWCASE = [
-  { src: "/images/showcase/web-development.jpg", alt: "Laptop showing website code", title: "Website design & development", body: "Fast, responsive company websites built and launched by our own developers." },
-  { src: "/images/showcase/ui-design.jpg", alt: "Designer sketching app screens", title: "Branding & interface design", body: "Logos, company profiles and clean screens that make your business look established." },
-  { src: "/images/showcase/seo-analytics.jpg", alt: "Laptop with search traffic charts", title: "SEO & Google Business", body: "Getting you found on Google with search optimisation and a verified business profile." },
-  { src: "/images/showcase/analytics-dashboard.jpg", alt: "Analytics dashboard on a screen", title: "Data & analytics", body: "Dashboards that show where your customers come from and what is working." },
-  { src: "/images/showcase/code-screen.jpg", alt: "Source code on a monitor", title: "Software & automation", body: "Custom tools, chatbots and automations that save your team hours every week." },
-  { src: "/images/showcase/web-development.jpg", alt: "Laptop and desktop workstation for business technology setup", title: "Business email & IT setup", body: "Professional email, domains and the technical setup your business runs on." },
+  { src: websitePhoto.url, alt: "Modern laptop illuminated by blue studio light", title: "Website design & development", body: "Fast, responsive company websites built and launched by our own developers." },
+  { src: designPhoto.url, alt: "Designer using a stylus and tablet to create digital graphics", title: "Branding & interface design", body: "Logos, company profiles and clean screens that make your business look established." },
+  { src: planningPhoto.url, alt: "Digital team planning online growth around their laptops", title: "SEO & Google Business", body: "Getting you found on Google with search optimisation and a verified business profile." },
+  { src: collaborationPhoto.url, alt: "Colleagues reviewing information together on a laptop", title: "Data & analytics", body: "Dashboards that show where your customers come from and what is working." },
+  { src: engineeringPhoto.url, alt: "Software development environment on a laptop screen", title: "Software & automation", body: "Custom tools, chatbots and automations that save your team hours every week." },
+  { src: workspacePhoto.url, alt: "Clean business workstation with a laptop and desk accessories", title: "Business email & IT setup", body: "Professional email, domains and the technical setup your business runs on." },
 ];
 
 export const Route = createFileRoute("/")({
@@ -106,10 +113,10 @@ function Home() {
       <section className="home-hero" id="overview">
         <img
           className="home-hero-media"
-          src="/images/showcase/web-development.jpg"
-          alt="Website development workstation with code on a laptop and a website on a desktop monitor"
-          width={1400}
-          height={932}
+          src={studioPhoto.url}
+          alt="Creative professionals working at digital workstations in a bright contemporary studio"
+          width={2200}
+          height={1467}
           fetchPriority="high"
         />
         <div className="home-hero-shade" aria-hidden />
@@ -126,7 +133,7 @@ function Home() {
 
           <Link to="/case-studies" className="home-experience-card group">
             <div className="home-experience-image">
-              <img src="/images/showcase/analytics-dashboard.jpg" alt="Marketing performance charts on an analytics dashboard" width={1400} height={933} />
+              <img src={collaborationPhoto.url} alt="A collaborative review of digital work on a laptop" width={2000} height={1333} decoding="async" />
             </div>
             <div className="home-experience-body">
               <p>Client outcomes</p>
@@ -151,8 +158,8 @@ function Home() {
       <section id="capability" className="home-manifesto">
         <div className="home-manifesto-grid">
           <div className="home-manifesto-media" aria-label="Nile Reach design and engineering work">
-            <Reveal><img src="/images/showcase/ui-design.jpg" alt="Designer developing a digital interface" width={1400} height={933} loading="lazy" /></Reveal>
-            <Reveal delay={100}><img src="/images/showcase/seo-analytics.jpg" alt="Website traffic and marketing analytics displayed on a laptop" width={1400} height={997} loading="lazy" decoding="async" /></Reveal>
+            <Reveal><img src={designPhoto.url} alt="Hands-on digital design with a tablet and stylus" width={2200} height={1467} loading="lazy" decoding="async" /></Reveal>
+            <Reveal delay={100}><img src={planningPhoto.url} alt="Digital specialists collaborating on strategy and development" width={1800} height={1201} loading="lazy" decoding="async" /></Reveal>
           </div>
           <div className="home-manifesto-copy">
             <p className="mono-label mb-8 text-slate">Built in Kigali. Ready for everywhere.</p>
