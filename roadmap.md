@@ -16,3 +16,9 @@
 # Homepage photography refresh
 - [x] Replace dated homepage photos with a cohesive real-photography collection for digital services.
 - [x] Verify refreshed photos on desktop and mobile.
+
+# Performance, portable media and interactive scrolling
+- [ ] Preserve the current design and make homepage media portable and smaller.
+- [ ] Add selective lightweight scroll effects and retain natural mobile/reduced-motion scrolling.
+- [ ] Integrate a lazy interactive device scene into existing imagery without delaying initial loading.
+- [ ] Verify routes, image fallbacks, scrolling and desktop/mobile rendering; save for preview review, without publishing.
