@@ -24,7 +24,7 @@ const SHOWCASE = [
   { src: "/images/showcase/seo-analytics.jpg", alt: "Laptop with search traffic charts", title: "SEO & Google Business", body: "Getting you found on Google with search optimisation and a verified business profile." },
   { src: "/images/showcase/analytics-dashboard.jpg", alt: "Analytics dashboard on a screen", title: "Data & analytics", body: "Dashboards that show where your customers come from and what is working." },
   { src: "/images/showcase/code-screen.jpg", alt: "Source code on a monitor", title: "Software & automation", body: "Custom tools, chatbots and automations that save your team hours every week." },
-  { src: "/images/showcase/hardware-circuit.jpg", alt: "Close-up of a circuit board", title: "Business email & IT setup", body: "Professional email, domains and the technical setup your business runs on." },
+  { src: "/images/showcase/web-development.jpg", alt: "Laptop and desktop workstation for business technology setup", title: "Business email & IT setup", body: "Professional email, domains and the technical setup your business runs on." },
 ];
 
 export const Route = createFileRoute("/")({
@@ -107,7 +107,7 @@ function Home() {
         <img
           className="home-hero-media"
           src="/images/showcase/web-development.jpg"
-          alt="Nile Reach development workspace with a website and code on screen"
+          alt="Website development workstation with code on a laptop and a website on a desktop monitor"
           width={1400}
           height={932}
           fetchPriority="high"
@@ -126,7 +126,7 @@ function Home() {
 
           <Link to="/case-studies" className="home-experience-card group">
             <div className="home-experience-image">
-              <img src="/images/showcase/analytics-dashboard.jpg" alt="Live business analytics dashboard" width={1400} height={933} />
+              <img src="/images/showcase/analytics-dashboard.jpg" alt="Marketing performance charts on an analytics dashboard" width={1400} height={933} />
             </div>
             <div className="home-experience-body">
               <p>Client outcomes</p>
@@ -152,7 +152,7 @@ function Home() {
         <div className="home-manifesto-grid">
           <div className="home-manifesto-media" aria-label="Nile Reach design and engineering work">
             <Reveal><img src="/images/showcase/ui-design.jpg" alt="Designer developing a digital interface" width={1400} height={933} loading="lazy" /></Reveal>
-            <Reveal delay={100}><img src="/images/showcase/hardware-circuit.jpg" alt="Close-up of engineering hardware" width={1400} height={933} loading="lazy" /></Reveal>
+            <Reveal delay={100}><img src="/images/showcase/seo-analytics.jpg" alt="Website traffic and marketing analytics displayed on a laptop" width={1400} height={997} loading="lazy" decoding="async" /></Reveal>
           </div>
           <div className="home-manifesto-copy">
             <p className="mono-label mb-8 text-slate">Built in Kigali. Ready for everywhere.</p>
